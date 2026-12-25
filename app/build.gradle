@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.monotorch.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.monotorch.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // The signing key file is locked with a password kept in the SIGNING_PASSWORD secret.
+    // Without the secret, a temporary debug key is used instead.
+    def signingPassword = System.getenv('SIGNING_PASSWORD')
+
+    signingConfigs {
+        personal {
+            storeFile file('personal.keystore')
+            storePassword signingPassword
+            keyAlias 'personal'
+            keyPassword signingPassword
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingPassword ? signingConfigs.personal : signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
